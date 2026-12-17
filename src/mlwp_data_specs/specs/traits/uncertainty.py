@@ -26,7 +26,7 @@ __all__ = [
     "validate_dataset",
 ]
 
-VERSION = "0.1.1-draft"
+VERSION = "0.1.1"
 IDENTIFIER = "uncertainty"
 UNCERTAINTY_TRAIT_ATTR = TRAIT_ATTR_FORMAT.format("uncertainty")
 

@@ -5,7 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## [0.1.1](https://github.com/mlwp-tools/mlwp-data-specs/releases/tag/v0.1.1)
+
+Patch release: optional `mlwp_*_trait` global attributes in the trait specs,
+string-valued trait profile classes, a restructured `checks` package, and a fix
+for the `lead_time` units check. `validate_dataset` and the CLI keep their
+signatures; code that uses `Space`, `Time` or `Uncertainty` as enums (`.value`,
+`Space("grid")`, `isinstance`) needs the upgrade note below. All trait spec
+versions are now `0.1.1`.
 
 ### Changed
 
@@ -15,15 +22,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Renamed `AxisName` to `TraitAxis` and the `axis=` keyword of
   `check_dim_variants`/`check_required_coords` to `trait_axis=`, to avoid confusion
   with array dimension axes.
-- Bumped the `spatial_coordinate` spec version to `0.1.1-draft` (wording: "spatial
-  axis" → "spatial trait axis").
+- Reworded the `spatial_coordinate` spec: "spatial axis" → "spatial trait axis".
 - Trait specs now include a "Global Attributes" section: datasets MAY declare
   `mlwp_{time,space,uncertainty}_trait`; if present the value MUST be a string
   and a valid profile (FAIL otherwise) and SHOULD match the validated profile (WARNING
   otherwise). Previously invalid/mismatching values were only logged. An invalid
   value is reported even when that trait is not being validated (e.g.
-  `validate_dataset(ds, space="grid")` with `mlwp_time_trait="nowcast"`). All
-  trait spec versions are now `0.1.1-draft`.
+  `validate_dataset(ds, space="grid")` with `mlwp_time_trait="nowcast"`).
   [\#38](https://github.com/mlwp-tools/mlwp-data-specs/pull/38), @leifdenby
 - Trait profile classes `Space`, `Time` and `Uncertainty` are now `StrEnumLike`
   classes (defined in `mlwp_data_specs.trait_profiles`, still importable from the

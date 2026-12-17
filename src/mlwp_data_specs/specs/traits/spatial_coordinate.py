@@ -18,7 +18,7 @@ from mlwp_data_specs.trait_profiles import Space
 
 __all__ = ["IDENTIFIER", "SPACE_TRAIT_ATTR", "VERSION", "Space", "validate_dataset"]
 
-VERSION = "0.1.1-draft"
+VERSION = "0.1.1"
 IDENTIFIER = "spatial_coordinate"
 SPACE_TRAIT_ATTR = TRAIT_ATTR_FORMAT.format("space")
 

@@ -18,7 +18,7 @@ from mlwp_data_specs.trait_profiles import Time
 
 __all__ = ["IDENTIFIER", "TIME_TRAIT_ATTR", "VERSION", "Time", "validate_dataset"]
 
-VERSION = "0.1.1-draft"
+VERSION = "0.1.1"
 IDENTIFIER = "time_coordinate"
 TIME_TRAIT_ATTR = TRAIT_ATTR_FORMAT.format("time")
 
